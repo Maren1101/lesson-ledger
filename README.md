@@ -5,11 +5,14 @@ It also has a quick to-do list, a deadlines panel and a pin-up board for encoura
 
 ## Use it
 
-Open `index.html` in a browser. There is no build step and no server needed.
+Open `index.html` in a browser. Keep the `js` folder next to it — the app needs those files.
+There is no build step and no server needed.
 
-## Host it
+The planner also runs as a website: https://maren1101.github.io/lesson-ledger/
 
-1. Upload these files to a GitHub repository.
+## Host it yourself
+
+1. Upload these files to a GitHub repository, with the `js` folder.
 2. In the repository: Settings > Pages > Source: *Deploy from a branch*, branch `main`, folder `/ (root)`.
 3. GitHub gives you a public link in a minute or two.
 
@@ -24,3 +27,13 @@ Open `index.html` in a browser. There is no build step and no server needed.
   If it still fails, it makes a template draft that you can edit, and keeps your work.
 - Lesson plans and question papers can be edited on the site, then saved as a Word file or printed to PDF.
 - NCERT chapter lists cover Social Science, Grades 6 to 8. Each chapter links to the NCERT PDF.
+
+## The files
+
+- `index.html` — the page and its dialogs
+- `styles.css` — all the styling
+- `js/01-core.js` — data, NCERT chapter lists, helpers, the template draft
+- `js/02-views.js` — the dashboard and the list screens
+- `js/03-form.js` — the edit form, the plan builder and AI settings
+- `js/04-docs.js` — AI drafts, Word/PDF documents, the test paper builder
+- `js/05-init.js` — clicks, backup, example data
