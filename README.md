@@ -20,10 +20,10 @@ The planner also runs as a website: https://maren1101.github.io/lesson-ledger/
 
 - All data is saved in the browser (localStorage, key `lessonLedger.v1`). Nothing leaves the device.
 - Use **Export a backup** in the sidebar to save a JSON copy, and **Restore a backup** to load it.
-- AI drafting uses the Google Gemini API. Add your own Google AI Studio key in **AI settings** (sidebar).
-  The key is saved only in this browser and requests go straight from the browser to Google.
+- AI drafting uses Claude (Anthropic API). Add your own Claude API key from console.anthropic.com in **AI settings** (sidebar).
+  The key is saved only in this browser and requests go straight from the browser to Anthropic.
   Without a key, the planner writes a template draft instead.
-- When Google says the AI is busy, the planner waits and tries again, then tries a backup AI model.
+- When the AI is busy, the planner waits and tries again, then tries a backup AI model.
   If it still fails, it makes a template draft that you can edit, and keeps your work.
 - Lesson plans and question papers can be edited on the site (with a print preview), then saved as a real Word file (.docx) or printed to PDF.
 - Upload a **model lesson plan** or a **model question paper** as a Word (.docx), PDF or text file. The AI copies its headings, order and style.
