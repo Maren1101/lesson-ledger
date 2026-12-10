@@ -19,7 +19,8 @@ The planner also runs as a website: https://maren1101.github.io/lesson-ledger/
 ## Notes
 
 - All data is saved in the browser (localStorage, key `lessonLedger.v1`). Nothing leaves the device.
-- Use **Export a backup** in the sidebar to save a JSON copy, and **Restore a backup** to load it.
+- Use **Export a backup** in the sidebar to save a JSON copy (it includes uploaded model files), and **Restore a backup** to load it.
+- Uploaded model files (Word/PDF forms) are kept in the browser's IndexedDB.
 - AI drafting uses Claude (Anthropic API). Add your own Claude API key from console.anthropic.com in **AI settings** (sidebar).
   The key is saved only in this browser and requests go straight from the browser to Anthropic.
   Without a key, the planner writes a template draft instead.
@@ -28,6 +29,13 @@ The planner also runs as a website: https://maren1101.github.io/lesson-ledger/
 - Lesson plans and question papers can be edited on the site (with a print preview), then saved as a real Word file (.docx) or printed to PDF.
 - Upload a **model lesson plan** or a **model question paper** as a Word (.docx), PDF or text file. The AI copies its headings, order and style.
   Scanned PDFs (photos of pages) have no text to read: paste the text instead.
+- **Fill my school form**: upload your school's lesson plan form as a Word (.docx) or PDF file (Model plans).
+  The file itself is kept in this browser. When you write a plan with AI from that model, the AI fills the form's own
+  cells — Grade, Topic, Learning Objectives, each row of the session flow, durations — and you download **the same file**, filled in.
+  - Word (.docx): edited in place, so tables, merged cells, fonts, borders, bullets and logos stay exactly as they were.
+  - PDF: the old words in each changed cell are covered and the new words are written inside the same box
+    (made smaller if needed). The rest of the page is untouched. Scanned PDFs and PDFs without table borders cannot be filled: use the Word file.
+  - You can check and change every filled cell before you download (the ▦ button on a lesson, or *School format* in the document view).
 - **Plan check**: a checklist, plus *Ask AI to check this plan* (a short review) and *Fill the empty parts with AI*.
 - **Test builder**: subject, type of test (weekly class test … end term exam), total marks, a ready mark split
   (fully MCQ, fully theory, MCQ + theory, CBSE style, objective mix, …) that you can change section by section,
@@ -46,3 +54,4 @@ The planner also runs as a website: https://maren1101.github.io/lesson-ledger/
 - `js/03-form.js` — the edit form, the plan builder and AI settings
 - `js/04-docs.js` — AI drafts, Word/PDF documents, the test paper builder
 - `js/05-init.js` — clicks, backup, example data
+- `js/06-fill.js` — filling the school's own .docx / .pdf form in its exact format
