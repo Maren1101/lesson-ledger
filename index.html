@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lesson Ledger — a planner for teachers</title>
+  <meta name="description" content="A calm, simple planner for lesson plans, classes, assignments, meetings and school events." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">LL</div>
+        <div class="brand-text">
+          <p class="brand-name">Lesson Ledger</p>
+          <p class="brand-sub">Teacher planner</p>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Sections"></nav>
+
+      <div class="side-foot">
+        <button class="ghost-btn" type="button" id="aiBtn">AI settings</button>
+        <button class="ghost-btn" type="button" id="exportBtn">Export a backup</button>
+        <button class="ghost-btn" type="button" id="importBtn">Restore a backup</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden />
+        <p class="side-note">Saved in this browser only. Export a backup before clearing your browser data.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="titles">
+          <h1 id="pageTitle">Today</h1>
+          <p id="pageSub">—</p>
+        </div>
+        <button class="btn primary" type="button" id="addBtn">+ New</button>
+      </header>
+
+      <div class="view" id="view"></div>
+    </main>
+  </div>
+
+  <dialog class="modal" id="modal">
+    <form id="form">
+      <header class="modal-head">
+        <h2 id="modalTitle">New item</h2>
+        <button class="icon-btn" type="button" id="closeModal" aria-label="Close">✕</button>
+      </header>
+      <div class="fields" id="fields"></div>
+      <div class="plan-check" id="checkHost" hidden>
+        <div id="checkList"></div>
+        <div class="ai-review-bar">
+          <button class="btn ghost small" type="button" id="aiReviewBtn">Ask AI to check this plan</button>
+          <button class="btn ghost small" type="button" id="aiFillBtn">Fill the empty parts with AI</button>
+        </div>
+        <div class="ai-review" id="aiReview" hidden></div>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn danger-ghost" type="button" id="deleteBtn" hidden>Delete</button>
+        <div class="spacer"></div>
+        <button class="btn ghost" type="button" id="cancelBtn">Cancel</button>
+        <button class="btn ghost" type="button" id="saveDocBtn" hidden>Save and open the document</button>
+        <button class="btn primary" type="submit">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="planModal">
+    <form id="planForm">
+      <header class="modal-head">
+        <h2>Build a lesson plan</h2>
+        <button class="icon-btn" type="button" data-close="planModal" aria-label="Close">✕</button>
+      </header>
+      <div class="fields">
+        <div class="field">
+          <label class="lbl" for="planGrade">Grade</label>
+          <select id="planGrade"></select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="planClass">Class</label>
+          <select id="planClass"></select>
+        </div>
+        <div class="field wide">
+          <label class="lbl" for="planChapter">Chapter (NCERT Social Science)</label>
+          <select id="planChapter"></select>
+        </div>
+        <div class="field wide">
+          <label class="lbl" for="planTopic">Topic for this lesson</label>
+          <input id="planTopic" type="text" placeholder="Climates of India — the monsoon" />
+        </div>
+        <div class="field">
+          <label class="lbl" for="planLength">Lesson length</label>
+          <select id="planLength">
+            <option value="35">35 minutes</option>
+            <option value="40">40 minutes</option>
+            <option value="45" selected>45 minutes</option>
+            <option value="50">50 minutes</option>
+            <option value="60">60 minutes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="planModel">Start from a model plan</label>
+          <select id="planModel"></select>
+        </div>
+        <div class="field wide">
+          <label class="lbl" for="planNotes">Anything the AI should know (optional)</label>
+          <textarea id="planNotes" rows="2" placeholder="Include a group activity and one map task. Many students find long reading hard."></textarea>
+        </div>
+        <div class="field wide">
+          <label class="check-line"><input type="checkbox" id="planAI" checked /> <span>Write the plan with AI</span></label>
+          <p class="hint" id="planAIHint"></p>
+        </div>
+        <p class="hint wide">The draft follows your uploaded model plan. Change any part before you save.</p>
+        <p class="hint wide" id="planStatus"></p>
+      </div>
+      <footer class="modal-foot">
+        <div class="spacer"></div>
+        <button class="btn ghost" type="button" data-close="planModal">Cancel</button>
+        <button class="btn primary" type="submit">Write the draft</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="modelModal">
+    <form id="modelForm">
+      <header class="modal-head">
+        <h2 id="modelModalTitle">Upload a model</h2>
+        <button class="icon-btn" type="button" data-close="modelModal" aria-label="Close">✕</button>
+      </header>
+      <div class="fields">
+        <div class="field">
+          <label class="lbl" for="modelKind">This is a model</label>
+          <select id="modelKind">
+            <option value="plan">Lesson plan</option>
+            <option value="paper">Question paper</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="modelName">Name</label>
+          <input id="modelName" type="text" placeholder="My school lesson plan format" required />
+        </div>
+        <div class="field wide">
+          <label class="lbl" for="modelFile">File (Word, PDF or text)</label>
+          <input id="modelFile" type="file" accept=".docx,.pdf,.txt,.md,.text,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+          <p class="hint" id="modelFileNote">Word (.docx), PDF and text files work. The text is read in this browser.</p>
+        </div>
+        <div class="field wide">
+          <label class="lbl" for="modelText">Text of the model (check it, or paste it here)</label>
+          <textarea id="modelText" rows="8" placeholder="Learning outcomes\nWarm up\nMain activity\nAssessment\nHomework"></textarea>
+        </div>
+        <p class="hint wide">The AI copies this model's headings, order and style for every new draft. Save it once and reuse it any time.</p>
+      </div>
+      <footer class="modal-foot">
+        <div class="spacer"></div>
+        <button class="btn ghost" type="button" data-close="modelModal">Cancel</button>
+        <button class="btn primary" type="submit">Save model plan</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="aiModal">
+    <form id="aiForm">
+      <header class="modal-head">
+        <h2>AI settings</h2>
+        <button class="icon-btn" type="button" data-close="aiModal" aria-label="Close">✕</button>
+      </header>
+      <div class="fields">
+        <div class="field wide">
+          <label class="lbl" for="aiKey">Google AI Studio key</label>
+          <input id="aiKey" type="password" placeholder="Paste your API key" autocomplete="off" />
+          <p class="hint">Make a free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com</a>. The key is saved in this browser only. Your draft request goes from this browser to Google.</p>
+        </div>
+        <div class="field wide">
+          <label class="lbl" for="aiModel">Model</label>
+          <input id="aiModel" type="text" placeholder="gemini-3.8-flash" autocomplete="off" />
+        </div>
+        <p class="hint wide" id="aiStatus"></p>
+      </div>
+      <footer class="modal-foot">
+        <button class="btn danger-ghost" type="button" id="aiClear">Remove the key</button>
+        <div class="spacer"></div>
+        <button class="btn ghost" type="button" data-close="aiModal">Cancel</button>
+        <button class="btn primary" type="submit">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="paperModal">
+    <form id="paperForm">
+      <header class="modal-head">
+        <h2>Build a test paper</h2>
+        <button class="icon-btn" type="button" data-close="paperModal" aria-label="Close">✕</button>
+      </header>
+      <div class="fields">
+        <div class="field">
+          <label class="lbl" for="paperGrade">Grade</label>
+          <select id="paperGrade"></select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="paperClass">Class</label>
+          <select id="paperClass"></select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="paperSubject">Subject</label>
+          <select id="paperSubject">
+            <option>Social Science</option>
+            <option>Science</option>
+            <option>Mathematics</option>
+            <option>English</option>
+            <option>Hindi</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="paperKind">Type of test</label>
+          <select id="paperKind">
+            <option>Weekly class test</option>
+            <option>Chapter test</option>
+            <option>Unit test</option>
+            <option>Half-yearly exam</option>
+            <option>End term exam</option>
+            <option>Assignment</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="paperTotal">Total marks</label>
+          <select id="paperTotal"></select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="paperPattern">Mark distribution style</label>
+          <select id="paperPattern"></select>
+        </div>
+        <div class="field wide">
+          <span class="lbl">Sections and marks</span>
+          <div class="sections" id="paperSections"></div>
+          <div class="sections-foot">
+            <button class="btn ghost small" type="button" id="addSection">+ Add a section</button>
+            <span class="sections-total" id="sectionsTotal"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="paperDifficulty">Difficulty</label>
+          <select id="paperDifficulty"></select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="paperTime">Time allowed</label>
+          <select id="paperTime"></select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="paperDate">Date of the test</label>
+          <input id="paperDate" type="date" />
+        </div>
+        <div class="field">
+          <label class="lbl" for="paperModel">Follow a model paper</label>
+          <select id="paperModel"></select>
+        </div>
+        <div class="field wide" id="paperChapterField">
+          <span class="lbl">Chapters (NCERT Social Science)</span>
+          <div class="chapter-box" id="paperChapters"></div>
+        </div>
+        <div class="field wide">
+          <label class="lbl" for="paperTopics" id="paperTopicsLabel">Topics to focus on (optional)</label>
+          <input id="paperTopics" type="text" placeholder="The monsoon; climate regions of India" />
+        </div>
+        <div class="field wide">
+          <label class="check-line"><input type="checkbox" id="paperKey" checked /> <span>Also write an answer key</span></label>
+        </div>
+        <div class="field wide">
+          <label class="check-line"><input type="checkbox" id="paperAI" checked /> <span>Write the questions with AI</span></label>
+          <p class="hint" id="paperAIHint"></p>
+        </div>
+        <p class="hint wide" id="paperStatus"></p>
+      </div>
+      <footer class="modal-foot">
+        <div class="spacer"></div>
+        <button class="btn ghost" type="button" data-close="paperModal">Cancel</button>
+        <button class="btn primary" type="submit" id="paperSubmit">Write the paper</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="modal doc-modal" id="docModal">
+    <header class="modal-head">
+      <div class="doc-head-text">
+        <h2 id="docTitle">Document</h2>
+        <p class="doc-sub" id="docSub"></p>
+      </div>
+      <button class="icon-btn" type="button" data-close="docModal" aria-label="Close">✕</button>
+    </header>
+    <div class="doc-body">
+      <div class="doc-tabs">
+        <div class="seg" role="group" aria-label="Which part" id="docParts" hidden>
+          <button type="button" data-part="paper" class="on">Question paper</button>
+          <button type="button" data-part="answerKey">Answer key</button>
+        </div>
+        <div class="seg" role="group" aria-label="Edit or preview">
+          <button type="button" data-docview="edit" class="on">Edit</button>
+          <button type="button" data-docview="preview">Preview</button>
+        </div>
+      </div>
+      <textarea id="docBody" rows="18" spellcheck="true" aria-label="Document text"></textarea>
+      <iframe id="docPreview" title="Preview of the document" hidden></iframe>
+      <p class="hint" id="docHint">Change the words here. A line ending with a colon, or in CAPITALS, becomes a heading. Press Save to keep your changes.</p>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn ghost" type="button" id="docSave">Save</button>
+      <div class="spacer"></div>
+      <button class="btn ghost" type="button" id="docWord">Download Word</button>
+      <button class="btn primary" type="button" id="docPdf">Download PDF</button>
+    </footer>
+  </dialog>
+
+  <script src="js/01-core.js"></script>
+  <script src="js/02-views.js"></script>
+  <script src="js/03-form.js"></script>
+  <script src="js/04-docs.js"></script>
+  <script src="js/05-init.js"></script>
+</body>
+</html>
