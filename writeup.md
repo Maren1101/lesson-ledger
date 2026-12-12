@@ -75,12 +75,11 @@ next 80 bits xor with cipher
 convert hex to ascii
 
 ## Gate garden
-8 qubits measured into 224 classical bits, so 28 bytes total.
-Each block preps 1 char, measures, then resets qubits for the next byte.
-Most gates are noise (cx pairs, h;h, rz phases) — only X-equivalent flips survive.
-Read each 8-bit block little-endian (q[0] = rightmost bit) and convert to ASCII.
+8 qubits 28 circuits (one circuit one message)
 
-tried deleting repeative gates manually to simplify understtod shitty idea
+tried deleting repeative gates manually to simplify  gave a binary, which
+each circuit
+
 
 <img width="965" height="392" alt="image" src="https://github.com/user-attachments/assets/75e8809f-7a78-4466-9b02-8c03f746c042" />
 
