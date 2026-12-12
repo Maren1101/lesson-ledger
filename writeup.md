@@ -1,4 +1,4 @@
-## Entagled footprints (not solved)
+## Entagled footprints 
 <img width="792" height="287" alt="image" src="https://github.com/user-attachments/assets/0b31cd5e-8107-48ce-b25b-681f7a461afb" />
 
 https://github.com/quinn-kettle-qff/bell-state-workshop/commit/5383f27ca41b82f124712d147ff996db9b6dc373
