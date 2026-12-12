@@ -22,6 +22,7 @@ qc.measure([0, 1], [0, 1])
 counts = AerSimulator().run(qc, shots=1024).result().get_counts()
 print(counts)   # ~50% '00', ~50% '11' -> entangled!
 
+## Grover's vault
 
 iteration=pi/4 (root(2^16/1) =201
 2^16 cause it is 16 bit key and 1 combination we want
@@ -30,3 +31,40 @@ h=179
 i=63
 hex of 179 b3
 hex of 63 3f 
+
+tried 201 in hex too
+and twice b33f 
+
+## The fifth seat
+google search the image
+found theme as electrons and 
+happened on 24 th a monday
+nobel price winners were 17 out of 29
+lati and longi from google search
+tried as monday instead of 24 first
+
+## EVE was bored
+
+bb84 common key for all quantam cropto challenges
+10111010 equals 186
+sifted bits:
+randomly guess the base + or x and 
++ means left right as 1 and up down as 0
+x means right tilted 0 left tilted 1
+
+alice 
+00010111001000101100010110011100100110000000000000010110000011100100001000010100100001010000111000100110110110011001111111000100100000111001010011001011101000111111111011001000100111001100
+
+bob
+01110100100111101011000100001010101001001110010101100100010001111111101001101100101101111100000111010110010011010010010001001001111110000101110001110101011111001001110101001000000011100010
+
+## GAte garde
+
+<img width="965" height="392" alt="image" src="https://github.com/user-attachments/assets/75e8809f-7a78-4466-9b02-8c03f746c042" />
+
+
+
+
+
+## shor's Recipt
+
