@@ -1,3 +1,4 @@
+## Entagled footprints (not solved)
 <img width="792" height="287" alt="image" src="https://github.com/user-attachments/assets/0b31cd5e-8107-48ce-b25b-681f7a461afb" />
 
 https://github.com/quinn-kettle-qff/bell-state-workshop/commit/5383f27ca41b82f124712d147ff996db9b6dc373
@@ -21,6 +22,8 @@ qc.measure([0, 1], [0, 1])
 
 counts = AerSimulator().run(qc, shots=1024).result().get_counts()
 print(counts)   # ~50% '00', ~50% '11' -> entangled!
+
+didnt solve just evidence collecting
 
 ## Grover's vault
 
@@ -58,13 +61,57 @@ alice
 bob
 01110100100111101011000100001010101001001110010101100100010001111111101001101100101101111100000111010110010011010010010001001001111110000101110001110101011111001001110101001000000011100010
 
-## GAte garde
+we match the first send 10111010.
+alice_basis==bob_bassis check (used ai to match basis)
+next 80 bits xor with cipher
+convert hex to ascii
+
+## Gate garde
 
 <img width="965" height="392" alt="image" src="https://github.com/user-attachments/assets/75e8809f-7a78-4466-9b02-8c03f746c042" />
 
 
-
+## sydrome speaks
+Given code = 513
+5-qubit
+1-logical 
+3-distance
+anticommute- x/y y/z z/x
+same/ I -commute
+anit coeff: odd=1 even=0
+bin to deci 7,0,3,4,7,5,6,12,3,1
+byte=high*16+low only odd
+7,0 - 112
+3,4 - 52
+7,5 - 117
+6,2 - 108
+3,1 - 49
+convert to ascii
 
 
 ## shor's Recipt
 goal is to factor n = 10403 using shor's algorithm (n = p \times q). pick a = 2 and find repeating period r of 2^x \bmod 10403. apply continued fractions to quantum measurements \rightarrow period r = 5100 (verified: 2^{5100} \bmod 10403 = 1). split r in half \rightarrow x = 2^{2550} \bmod 10403 = 10301. compute \gcd(x - 1, 10403) = 103 and \gcd(x + 1, 10403) = 101
+
+
+## Matching Bases
+key=bb84
+match bases for alice and bob (used ai to match bases)
+split as 8 bits the entire data
+xor with cipherin message file 
+
+## Ghost in the Fourier Basis
+
+t_k = lowest k bits of y / 2^k, so build y LSB first.
+t1=0.50 gives bit0=1, t2=0.75 gives bits=11, t3=0.88 gives bits=111, etc.
+Each step only 2 options, 0.5 apart, rounding error 0.005, so pick closer one.
+Repeat till t40 gives y = 0x3168224767.
+x = y - 0xC0FFEE1234 = 0x7068343533 = ph453
+
+## simon says
+three hex convert to bin =y
+simon rule: y.s=0
+s=24 byte
+xor y and x wherever y=1 we took the s position
+and got 24 bits from three eqn we split 24 bits to three parts
+thn converted three parts to ascii to get x0r 
+
