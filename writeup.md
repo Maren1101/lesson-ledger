@@ -7,7 +7,6 @@ IBM_QUANTUM_TOKEN=this-is-not-a-real-token-nice-try-but-keep-reading
 IBM_QUANTUM_CHANNEL=ibm_quantum
 QFF_WORKSHOP_SECRET=QFF{3nt4ngl3d_
 
-@@ -0,0 +1,14 @@
 import os
 from dotenv import load_dotenv
 from qiskit import QuantumCircuit
@@ -24,6 +23,11 @@ counts = AerSimulator().run(qc, shots=1024).result().get_counts()
 print(counts)   # ~50% '00', ~50% '11' -> entangled!
 
 didnt solve just evidence collecting
+
+## One Query
+The challenge provided a QASM quantum circuit containing 192 data qubits and one ancilla qubit. The circuit used quantum gates such as Hadamard, CNOT, CZ, and SWAP to encode information into the quantum state.
+
+I analysed the circuit using stabilizer simulation and extracted the final measurement bits. Grouping the 192 bits into 8-bit bytes and converting them to ASCII revealed
 
 ## Grover's vault
 
@@ -66,7 +70,13 @@ alice_basis==bob_bassis check (used ai to match basis)
 next 80 bits xor with cipher
 convert hex to ascii
 
-## Gate garde
+## Gate garden
+8 qubits measured into 224 classical bits, so 28 bytes total.
+Each block preps 1 char, measures, then resets qubits for the next byte.
+Most gates are noise (cx pairs, h;h, rz phases) — only X-equivalent flips survive.
+Read each 8-bit block little-endian (q[0] = rightmost bit) and convert to ASCII.
+
+tried deleting repeative gates manually to simplify understtod shitty idea
 
 <img width="965" height="392" alt="image" src="https://github.com/user-attachments/assets/75e8809f-7a78-4466-9b02-8c03f746c042" />
 
