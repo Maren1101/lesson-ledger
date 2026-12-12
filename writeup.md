@@ -67,4 +67,4 @@ bob
 
 
 ## shor's Recipt
-
+goal is to factor n = 10403 using shor's algorithm (n = p \times q). pick a = 2 and find repeating period r of 2^x \bmod 10403. apply continued fractions to quantum measurements \rightarrow period r = 5100 (verified: 2^{5100} \bmod 10403 = 1). split r in half \rightarrow x = 2^{2550} \bmod 10403 = 10301. compute \gcd(x - 1, 10403) = 103 and \gcd(x + 1, 10403) = 101
