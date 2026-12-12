@@ -23,6 +23,10 @@ counts = AerSimulator().run(qc, shots=1024).result().get_counts()
 print(counts)   # ~50% '00', ~50% '11' -> entangled!
 
 didnt solve just evidence collecting
+second part was from qasm circuits each circuit a word
+third part
+<img width="876" height="685" alt="image" src="https://github.com/user-attachments/assets/c1fa6ed8-0f50-4d96-becb-162c20b5ac2a" />
+
 
 ## One Query
 The challenge provided a QASM quantum circuit containing 192 data qubits and one ancilla qubit. The circuit used quantum gates such as Hadamard, CNOT, CZ, and SWAP to encode information into the quantum state.
