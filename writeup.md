@@ -21,3 +21,12 @@ qc.measure([0, 1], [0, 1])
 
 counts = AerSimulator().run(qc, shots=1024).result().get_counts()
 print(counts)   # ~50% '00', ~50% '11' -> entangled!
+
+
+iteration=pi/4 (root(2^16/1) =201
+2^16 cause it is 16 bit key and 1 combination we want
+
+h=179
+i=63
+hex of 179 b3
+hex of 63 3f 
